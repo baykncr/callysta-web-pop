@@ -1,0 +1,414 @@
+/* ==========================================================================
+   Callysta POP Web — AntiSlopUI Design System
+   Brand Hue: #C2410C Signal Orange (Cloudflare/MikroTik NOC — WCAG AA 5.18:1 light / #FB923C AAA 7.3:1 dark)
+   Typography: Bricolage Grotesque (Display) + Fira Sans (Body) + Tabular Nums
+   Surfaces: Tiered elevation via lightness & 1px borders (no shadow spam)
+   ========================================================================== */
+
+:root {
+    /* Tier 2 Semantic Surface Tokens (Light) */
+    --callysta-surface-page: #f8fafc;
+    --callysta-surface-sidebar: #f8fafc;
+    --callysta-surface-card: #ffffff;
+    --callysta-surface-inset: #f1f5f9;
+    --callysta-surface-hover: #f1f5f9;
+
+    --callysta-border: #e2e8f0;
+    --callysta-border-strong: #cbd5e1;
+
+    --callysta-text-primary: #0f172a;
+    --callysta-text-body: #334155;
+    --callysta-text-muted: #475569;
+
+    /* Restrained Brand Accent (#C2410C Signal Orange) */
+    --callysta-accent: #c2410c;
+    --callysta-accent-hover: #9a3412;
+    --callysta-accent-subtle: #fff7ed;
+    --callysta-accent-border: #fed7aa;
+    --callysta-on-accent: #ffffff;
+    --callysta-logo-blue: #1d4ed8;
+
+    /* Semantic Status Only */
+    --callysta-status-ok-bg: #f0fdf4;
+    --callysta-status-ok-text: #15803d;
+    --callysta-status-warn-bg: #fffbeb;
+    --callysta-status-warn-text: #b45309;
+    --callysta-status-err-bg: #fef2f2;
+    --callysta-status-err-text: #b91c1c;
+
+    /* Floating overlays only */
+    --callysta-shadow-float: 0 10px 28px -8px rgba(15, 23, 42, 0.14), 0 2px 6px -2px rgba(15, 23, 42, 0.06);
+
+    /* Display & Body Fonts */
+    --callysta-font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --callysta-font-body: 'Fira Sans', system-ui, -apple-system, sans-serif;
+}
+
+html.dark {
+    /* Tier 2 Semantic Surface Tokens (Warm Dark — never pure black) */
+    --callysta-surface-page: #0f1419;
+    --callysta-surface-sidebar: #141a21;
+    --callysta-surface-card: #1c2127;
+    --callysta-surface-inset: #242a31;
+    --callysta-surface-hover: #242a31;
+
+    --callysta-border: rgba(255, 255, 255, 0.09);
+    --callysta-border-strong: rgba(255, 255, 255, 0.16);
+
+    --callysta-text-primary: #f1f5f9;
+    --callysta-text-body: #cbd5e1;
+    --callysta-text-muted: #94a3b8;
+
+    --callysta-accent: #fb923c;
+    --callysta-accent-hover: #fdba74;
+    --callysta-accent-subtle: rgba(251, 146, 60, 0.14);
+    --callysta-accent-border: rgba(251, 146, 60, 0.30);
+    --callysta-on-accent: #0f172a;
+    --callysta-logo-blue: #60a5fa;
+
+    --callysta-status-ok-bg: rgba(16, 185, 129, 0.12);
+    --callysta-status-ok-text: #6ee7b7;
+    --callysta-status-warn-bg: rgba(245, 158, 11, 0.12);
+    --callysta-status-warn-text: #fcd34d;
+    --callysta-status-err-bg: rgba(239, 68, 68, 0.12);
+    --callysta-status-err-text: #fca5a5;
+
+    --callysta-shadow-float: 0 14px 36px -8px rgba(0, 0, 0, 0.55);
+}
+
+/* Display typography & tabular numbers on all data */
+.callysta-display,
+.fi-header-heading,
+.fi-section-header-heading,
+.fi-wi-stats-overview-stat-value {
+    font-family: var(--callysta-font-display) !important;
+    letter-spacing: -0.02em;
+}
+
+.fi-header-heading {
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+}
+
+.fi-wi-stats-overview-stat-value,
+.fi-ta-table td,
+.fi-badge,
+.callysta-tabular {
+    font-variant-numeric: tabular-nums !important;
+}
+
+/* Tiered Surfaces: Sidebar recedes, content shines */
+body.fi-body {
+    background-color: var(--callysta-surface-page) !important;
+    color: var(--callysta-text-body);
+}
+
+.fi-sidebar {
+    background-color: var(--callysta-surface-sidebar) !important;
+    border-inline-end: 1px solid var(--callysta-border) !important;
+    box-shadow: none !important;
+}
+
+.fi-sidebar-header {
+    background-color: var(--callysta-surface-sidebar) !important;
+    border-bottom: 1px solid var(--callysta-border) !important;
+    box-shadow: none !important;
+}
+
+/* Solid Topbar with crisp border — no glassmorphism (Gate N1) */
+.fi-topbar nav {
+    background-color: var(--callysta-surface-card) !important;
+    backdrop-filter: none !important;
+    border-bottom: 1px solid var(--callysta-border) !important;
+    box-shadow: none !important;
+}
+
+/* Keep top-left logo completely clean; collapse control lives in sidebar footer */
+.fi-topbar-collapse-sidebar-btn-ctn {
+    display: none !important;
+}
+
+.callysta-sidebar-footer {
+    display: none;
+    margin-top: auto;
+    padding: 0.75rem;
+    border-top: 1px solid var(--callysta-border);
+}
+
+@media (min-width: 1024px) {
+    .callysta-sidebar-footer {
+        display: block;
+    }
+}
+
+.callysta-sidebar-collapse-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--callysta-border);
+    background-color: var(--callysta-surface-card);
+    color: var(--callysta-text-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.callysta-sidebar-collapse-btn:hover {
+    background-color: var(--callysta-surface-hover);
+    border-color: var(--callysta-border-strong);
+    color: var(--callysta-text-primary);
+}
+
+.callysta-sidebar-collapse-btn:focus-visible {
+    outline: 2px solid var(--callysta-accent);
+    outline-offset: 2px;
+}
+
+/* Sidebar Navigation — subtle fill active state, NO left-border slop (Gate K6) */
+.fi-sidebar-group-label {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: var(--callysta-text-muted) !important;
+}
+
+.fi-sidebar-item-btn {
+    border-radius: 0.5rem !important;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.fi-sidebar-item-btn:hover {
+    background-color: var(--callysta-surface-hover) !important;
+}
+
+.fi-sidebar-item-active > .fi-sidebar-item-btn {
+    background-color: var(--callysta-surface-inset) !important;
+    box-shadow: none !important;
+}
+
+.fi-sidebar-item-active > .fi-sidebar-item-btn .fi-sidebar-item-label {
+    color: var(--callysta-text-primary) !important;
+    font-weight: 600 !important;
+}
+
+.fi-sidebar-item-active > .fi-sidebar-item-btn .fi-icon {
+    color: var(--callysta-accent) !important;
+}
+
+/* Cards, Sections, Stats & Tables — Border-only elevation (Principle #1 & #2) */
+.fi-section,
+.fi-wi-stats-overview-stat,
+.fi-ta-ctn {
+    background-color: var(--callysta-surface-card) !important;
+    border-radius: 0.5rem !important;
+    border: 1px solid var(--callysta-border) !important;
+    box-shadow: none !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+.fi-wi-stats-overview-stat {
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.fi-wi-stats-overview-stat:hover {
+    border-color: var(--callysta-border-strong) !important;
+}
+
+/* Inputs & Buttons — consistent rounded-md radius scale */
+.fi-btn,
+.fi-input-wrp {
+    border-radius: 0.375rem !important;
+}
+
+/* Floating overlays keep purposeful elevation shadow & rounded-xl */
+.fi-modal-window,
+.fi-dropdown-panel,
+.fi-no-notification {
+    border-radius: 0.75rem !important;
+    border: 1px solid var(--callysta-border) !important;
+    box-shadow: var(--callysta-shadow-float) !important;
+}
+
+/* Table headers & hover feedback */
+.fi-ta-header-ctn {
+    border-bottom: 1px solid var(--callysta-border) !important;
+}
+
+.fi-ta-table thead tr {
+    background-color: var(--callysta-surface-inset) !important;
+}
+
+.fi-ta-header-cell-label {
+    font-size: 0.75rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600 !important;
+    color: var(--callysta-text-muted) !important;
+}
+
+.fi-ta-table tbody tr {
+    transition: background-color 120ms ease;
+}
+
+.fi-ta-table tbody tr:hover {
+    background-color: var(--callysta-surface-hover) !important;
+}
+
+/* Clean Login Page — flat architectural surface, no radial purple blobs */
+.fi-simple-layout {
+    background-color: var(--callysta-surface-page) !important;
+}
+
+.fi-simple-main {
+    background-color: var(--callysta-surface-card) !important;
+    border-radius: 0.75rem !important;
+    border: 1px solid var(--callysta-border) !important;
+    box-shadow: var(--callysta-shadow-float) !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+/* Operational Command Header (replaces banned gradient hero) */
+.callysta-command-bar {
+    background-color: var(--callysta-surface-card);
+    border: 1px solid var(--callysta-border);
+    border-radius: 0.5rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.callysta-command-bar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.callysta-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--callysta-text-muted);
+}
+
+.callysta-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.callysta-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.375rem;
+    background-color: var(--callysta-accent);
+    color: var(--callysta-on-accent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+.callysta-btn-primary:hover {
+    background-color: var(--callysta-accent-hover);
+}
+
+.callysta-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.375rem;
+    background-color: var(--callysta-surface-card);
+    color: var(--callysta-text-primary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--callysta-border-strong);
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.callysta-btn-secondary:hover {
+    background-color: var(--callysta-surface-hover);
+}
+
+/* Bucket Tabs on Perubahan Bulanan & custom pages */
+.callysta-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--callysta-border);
+    background-color: var(--callysta-surface-card);
+    color: var(--callysta-text-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.callysta-tab-btn:hover {
+    background-color: var(--callysta-surface-hover);
+    border-color: var(--callysta-border-strong);
+    color: var(--callysta-text-primary);
+}
+
+.callysta-tab-btn.is-active {
+    background-color: var(--callysta-accent-subtle);
+    border-color: var(--callysta-accent-border);
+    color: var(--callysta-accent);
+    font-weight: 600;
+}
+
+.callysta-tab-count {
+    font-size: 0.75rem;
+    padding: 0.08rem 0.4rem;
+    border-radius: 9999px;
+    background-color: var(--callysta-surface-inset);
+    color: var(--callysta-text-primary);
+}
+
+.callysta-tab-btn.is-active .callysta-tab-count {
+    background-color: var(--callysta-accent);
+    color: var(--callysta-on-accent);
+}
+
+/* Accessible Focus Rings on custom controls (HIGH a11y gate) */
+.callysta-btn-primary:focus-visible,
+.callysta-btn-secondary:focus-visible,
+.callysta-preset-btn:focus-visible,
+.callysta-tab-btn:focus-visible,
+.callysta-input:focus-visible {
+    outline: 2px solid var(--callysta-accent);
+    outline-offset: 2px;
+}
+
+/* Reduced-Motion Support (P0 Gate MO10) */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
